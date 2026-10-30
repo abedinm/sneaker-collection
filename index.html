@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collection</title>
+<meta name="description" content="A personal sneaker collection: 18 pairs across Nike, Jordan and adidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f1ec;
+    --surface: #ffffff;
+    --tile: #ecebe6;
+    --ink: #141414;
+    --ink-2: #5d5b55;
+    --line: #dcd9d1;
+    --accent: #d8401c;
+    --chip-bg: transparent;
+    --chip-active-bg: #141414;
+    --chip-active-ink: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111110;
+      --surface: #1a1a18;
+      --tile: #e9e8e3;
+      --ink: #f1efe9;
+      --ink-2: #a3a097;
+      --line: #2c2b28;
+      --accent: #ff6a3d;
+      --chip-active-bg: #f1efe9;
+      --chip-active-ink: #111110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111110;
+    --surface: #1a1a18;
+    --tile: #e9e8e3;
+    --ink: #f1efe9;
+    --ink-2: #a3a097;
+    --line: #2c2b28;
+    --accent: #ff6a3d;
+    --chip-active-bg: #f1efe9;
+    --chip-active-ink: #111110;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    line-height: 1.4;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-variation-settings: "wdth" 62;
+    font-size: clamp(72px, 17vw, 200px);
+    line-height: .82;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  h1 span { color: var(--accent); }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stats li { display: flex; align-items: baseline; gap: 8px; }
+  .stats b {
+    font-weight: 800;
+    font-variation-settings: "wdth" 75;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats small { color: var(--ink-2); font-size: 14px; }
+
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .chip:hover { border-color: var(--ink-2); }
+  .chip[aria-pressed="true"] { background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: var(--chip-active-bg); }
+  .chip:focus-visible, .theme:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip .n { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 12px; opacity: .6; margin-left: 4px; }
+  .theme {
+    flex: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    display: grid; place-items: center;
+  }
+
+  main { padding: 32px 0 64px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(0,0,0,.35); }
+  .card[hidden] { display: none; }
+  .shot {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--tile);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .shot img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform .35s ease;
+  }
+  .card:hover .shot img { transform: scale(1.05) rotate(-2deg); }
+  .num {
+    position: absolute;
+    top: 10px; left: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: #6b6963;
+  }
+  .meta { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .brand {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .model {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    font-variation-settings: "wdth" 80;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .cw { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .sku {
+    margin-top: auto;
+    padding-top: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 40px;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+  footer p { margin: 0; }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .meta { padding: 10px 12px 12px; }
+    .model { font-size: 16px; }
+    .cw { font-size: 12px; }
+    .sku { font-size: 11px; }
+    .chip { font-size: 13px; padding: 6px 11px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .shot img { transition: none; }
+    .card:hover, .card:hover .shot img { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Personal collection &middot; 2026</p>
+    <h1>18 Pairs<span>.</span></h1>
+    <ul class="stats" id="stats"></ul>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filter by brand">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Brand filter"></div>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Product images belong to their respective brands and retailers. Shown here for a personal, non-commercial collection page.</p>
+  </div>
+</footer>
+
+<script>
+  const SHOES = [
+    { n: 1,  brand: "Nike",   model: "Ebernon Low",                      cw: "White / Vintage Green",          sku: "IO7608-131", img: "images/01.png" },
+    { n: 2,  brand: "Jordan", model: "Trunner O/S",                      cw: "Sail / Cream",                   sku: "IB3722-102", img: "images/02.png" },
+    { n: 3,  brand: "Nike",   model: "LeBron Witness 9",                 cw: "White / Black",                  sku: "HQ8034-100", img: "images/03.png" },
+    { n: 4,  brand: "adidas", model: "Ozweego",                          cw: "Tan / Beige / Gum",              sku: "ID9821",     img: "images/04.png" },
+    { n: 5,  brand: "Jordan", model: "Legacy 312 Low",                   cw: "Dongdan Beijing",                sku: "IB8856-121", img: "images/05.png" },
+    { n: 6,  brand: "Jordan", model: "Air Jordan 6 Retro",               cw: "White / Black",                  sku: "CT8529-108", img: "images/06.jpg" },
+    { n: 7,  brand: "Nike",   model: "Air Max 90",                       cw: "Black / University Gold / White", sku: "FN6958-002", img: "images/07.jpg" },
+    { n: 8,  brand: "Nike",   model: "Air Max Solo",                     cw: "White / Aquarius Blue / Black",  sku: "DX3666-103", img: "images/08.png" },
+    { n: 9,  brand: "Nike",   model: "Zoom Fly 6",                       cw: "Mint / Volt / Racer Blue",       sku: "", img: "images/09.jpg" },
+    { n: 10, brand: "Jordan", model: "Air Jordan 1 High OG",             cw: "Black Toe Reimagined",           sku: "DZ5485-106", img: "images/10.jpg" },
+    { n: 11, brand: "Jordan", model: "Courtside 23",                     cw: "White / Dark Concord / Black",   sku: "AR1000-104", img: "images/11.png" },
+    { n: 12, brand: "Jordan", model: "Jordan Roam",                      cw: "Sanddrift / Sesame",             sku: "FQ0227-101", img: "images/12.jpg" },
+    { n: 13, brand: "Jordan", model: "Air Jordan 6 Retro",               cw: "Black / Infrared 23",            sku: "384664-060", img: "images/13.jpg" },
+    { n: 14, brand: "Jordan", model: "Air Jordan 3 Retro",               cw: "Medium Olive",                   sku: "DN3707-202", img: "images/14.jpg" },
+    { n: 15, brand: "Nike",   model: "LeBron Witness 6 EP",              cw: "Black / Dark Obsidian / White",  sku: "DC8994-002", img: "images/15.png" },
+    { n: 16, brand: "Nike",   model: "Air Force 1 '07",                  cw: "White / Medium Blue",            sku: "DH7561-104", img: "images/16.jpg" },
+    { n: 17, brand: "Nike",   model: "Air Max AP",                       cw: "Black / Team Red",               sku: "DQ3959-001", img: "images/17.jpg" },
+    { n: 18, brand: "adidas", model: "Hoops 2.0 Mid",                    cw: "Core Black / Cloud White",       sku: "FY8618",     img: "images/18.jpg" },
+  ];
+
+  const grid = document.getElementById("grid");
+  const chips = document.getElementById("chips");
+  const stats = document.getElementById("stats");
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const brands = ["Nike", "Jordan", "adidas"];
+  const counts = Object.fromEntries(brands.map(b => [b, SHOES.filter(s => s.brand === b).length]));
+
+  stats.innerHTML = brands.map(b => `<li><b>${pad(counts[b])}</b><small>${b}</small></li>`).join("");
+
+  grid.innerHTML = SHOES.map(s => `
+    <article class="card" data-brand="${s.brand}" tabindex="0">
+      <div class="shot">
+        <span class="num">${pad(s.n)}</span>
+        <img src="${s.img}" alt="${esc(s.brand)} ${esc(s.model)}, ${esc(s.cw)}" loading="lazy" decoding="async">
+      </div>
+      <div class="meta">
+        <span class="brand">${s.brand}</span>
+        <h2 class="model">${esc(s.model)}</h2>
+        <p class="cw">${esc(s.cw)}</p>
+        ${s.sku ? `<span class="sku">${s.sku}</span>` : ""}
+      </div>
+    </article>`).join("");
+
+  const filters = ["All", ...brands];
+  chips.innerHTML = filters.map((f, i) =>
+    `<button class="chip" type="button" data-f="${f}" aria-pressed="${i === 0}">${f}<span class="n">${f === "All" ? SHOES.length : counts[f]}</span></button>`
+  ).join("");
+
+  function apply(f) {
+    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f));
+    grid.querySelectorAll(".card").forEach(c => { c.hidden = f !== "All" && c.dataset.brand !== f; });
+    try { localStorage.setItem("filter", f); } catch (e) {}
+  }
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip");
+    if (b) apply(b.dataset.f);
+  });
+  try { const saved = localStorage.getItem("filter"); if (saved && filters.includes(saved)) apply(saved); } catch (e) {}
+
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+</script>
+</body>
+</html>
